@@ -96,5 +96,12 @@ def deletar_ingresso(request, id_ingresso):
 
 class IngressoViewSet(viewsets.ModelViewSet):
     queryset = Ingresso.objects.all()
-    serializer_class = IngressoSerializer 
+    serializer_class = IngressoSerializer
+
+    def perform_create(self, serializer):
+
+        ingresso = serializer.save() # o .save() aqui vai salvar o objeto no banco
+        ingresso.preco_final = calcular_preco_final(ingresso)
+        ingresso.save() # esse .save() vai atualizar o objeto
+        ingresso.venda.async_recalcular_preco_total()
     
