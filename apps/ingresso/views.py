@@ -104,4 +104,11 @@ class IngressoViewSet(viewsets.ModelViewSet):
         ingresso.preco_final = calcular_preco_final(ingresso)
         ingresso.save() # esse .save() vai atualizar o objeto
         ingresso.venda.async_recalcular_preco_total()
+
+    def perform_update(self, serializer):
+
+        ingresso = serializer.save()
+        ingresso.preco_final = calcular_preco_final(ingresso)
+        ingresso.save()
+        ingresso.venda.async_recalcular_preco_total()
     
