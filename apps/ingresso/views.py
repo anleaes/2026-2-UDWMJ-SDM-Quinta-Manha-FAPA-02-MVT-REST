@@ -111,4 +111,13 @@ class IngressoViewSet(viewsets.ModelViewSet):
         ingresso.preco_final = calcular_preco_final(ingresso)
         ingresso.save()
         ingresso.venda.async_recalcular_preco_total()
-    
+
+    def perform_destroy(self, instance):
+        # Pegar a referencia do objeto Venda pertencente ao ingresso
+        venda = instance.venda 
+
+        # Deletar o objeto Ingresso
+        instance.delete() 
+
+        venda.async_recalcular_preco_total()
+        
