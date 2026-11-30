@@ -67,14 +67,16 @@ def editar_ingresso(request, id_ingresso):
     context = {}
     ingresso = get_object_or_404(Ingresso, id=id_ingresso)
     if request.method == 'POST':
+        venda_antiga = ingresso.venda #evitar dessincronizacao de preço final
         form = IngressoForm(request.POST, instance=ingresso)
         if form.is_valid():
 
             ingresso.preco_final = calcular_preco_final(ingresso)
             form.save()
 
-            venda = ingresso.venda
-            venda.async_recalcular_preco_total()
+            ingresso.venda.async_recalcular_preco_total()
+            if venda_antiga != ingresso.venda:
+                venda_antiga.async_recalcular_preco_total()
 
             return redirect('ingresso:lista_ingresso')
         else:
