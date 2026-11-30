@@ -107,10 +107,16 @@ class IngressoViewSet(viewsets.ModelViewSet):
 
     def perform_update(self, serializer):
 
+        #evitar dessincronização de precos em venda
+        venda_antiga=serializer.instance.venda
+
         ingresso = serializer.save()
         ingresso.preco_final = calcular_preco_final(ingresso)
         ingresso.save()
         ingresso.venda.async_recalcular_preco_total()
+
+        if venda_antiga != ingresso.venda:
+            venda_antiga.async_recalcular_preco_total()
 
     def perform_destroy(self, instance):
         # Pegar a referencia do objeto Venda pertencente ao ingresso
