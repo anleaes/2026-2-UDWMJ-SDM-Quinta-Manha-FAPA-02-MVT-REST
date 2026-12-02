@@ -25,6 +25,7 @@
 
     <div class="item-venda item-lista">
         <div class="botoes-de-acao">
+            <a href="{% url 'venda:finalizar_venda' v.id %}"><button class="botao-finalizar">Finalizar</button></a>
             <a href="{% url 'venda:editar_venda' v.id %}"><button class="botao-editar">Editar</button></a>
             <a href="{% url 'venda:deletar_venda' v.id %}"><button class="botao-deletar">Deletar</button></a>
         </div>
