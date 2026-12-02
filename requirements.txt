@@ -1,7 +1,15 @@
-python-decouple
-django == 5.2.8
-django-widget-tweaks
-djangorestframework == 3.14.0
-markdown
-django-filter
-oracledb == 3.3.0
+asgiref==3.12.1
+cffi==2.1.1
+cryptography==50.0.1
+Django==5.2.8
+django-cors-headers==4.9.0
+django-filter==26.1
+django-widget-tweaks==1.5.1
+djangorestframework==3.14.0
+Markdown==3.11
+oracledb==3.3.0
+pycparser==3.0
+python-decouple==3.8
+pytz==2026.4
+sqlparse==0.6.0
+tzdata==2026.4
