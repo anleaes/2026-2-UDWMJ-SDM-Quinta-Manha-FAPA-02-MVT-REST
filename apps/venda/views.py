@@ -53,6 +53,21 @@ def deletar_venda(request, id_venda):
     venda.delete()
     return redirect('venda:lista_venda')
 
+
+def finalizar_venda(request, id_venda):
+    template_name = 'venda/lista_venda.html'
+    context = {}
+
+    venda = get_object_or_404(Venda, id=id_venda)
+
+    if venda.compra.count() <= 0:
+        return redirect('venda:lista_venda')
+
+    venda.status = 'CO'
+    venda.save()
+    return redirect('venda:lista_venda')
+
+
 class VendaViewSet(viewsets.ModelViewSet):
     queryset = Venda.objects.all()
     serializer_class = VendaSerializer 
